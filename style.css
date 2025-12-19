@@ -1,0 +1,70 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #081b29;
+}
+
+/* Heart container */
+.heart-container {
+  filter: drop-shadow(0 0 20px #ff005d);
+}
+
+/* Heart shape */
+.heart {
+  width: 120px;
+  height: 120px;
+  background: #ff005d;
+  position: relative;
+  transform: rotate(-45deg);
+  animation: beat 1.2s infinite;
+}
+
+/* Circles */
+.heart::before,
+.heart::after {
+  content: '';
+  width: 120px;
+  height: 120px;
+  background: #ff005d;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before {
+  top: -60px;
+  left: 0;
+}
+
+.heart::after {
+  left: 60px;
+  top: 0;
+}
+
+/* Neon glow */
+.heart,
+.heart::before,
+.heart::after {
+  box-shadow:
+    0 0 10px #ff005d,
+    0 0 20px #ff005d,
+    0 0 40px #ff005d,
+    0 0 80px #ff005d;
+}
+
+/* Heart beat animation */
+@keyframes beat {
+  0%, 100% {
+    transform: rotate(-45deg) scale(1);
+  }
+  50% {
+    transform: rotate(-45deg) scale(1.2);
+  }
+}
